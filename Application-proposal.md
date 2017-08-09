@@ -49,6 +49,7 @@ Example of user creating event is listed below:
  "entity":"com.cloud.user.User","status":"Completed" 
 }```
 
+
 Field ‘entityuuid’ defines user name who is creating within the account. In this case, application when reading event from Kafka should do further actions: 
 asks all users who are belonged for this account and asks user tags. Then tries to find  "vault_ro" and "vault_rw" tags. If tags were found, they should be recorded to created user (also tags should be recorded to others user for whom these tags don’t exist). If no one account’s user doesn’t have these tags, then token and ACL are created according to the address which is described above in the table. And these tokens are recorded to all user accounts in tags under the vault_ro and vault_rw names.
  
