@@ -1,4 +1,4 @@
-*Requirements* Milestone1
+**Milestone1**
 
 |ID|Title|Description|Ticket|Status|
 |---------|---------|---------|---------|---------|
@@ -20,7 +20,7 @@
 |16|Application build|Application should be built using Docker|#|TD|
 
 
-*Requirements* Milestone2
+**Milestone2**
 
 |ID|Title|Description|Ticket|Status|
 |---------|---------|---------|---------|---------|
