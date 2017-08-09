@@ -87,18 +87,18 @@ Configuration parameters of application
  com.typesafe.config. is used.  Need to support run using Docker. 
 
 
-kafka servers list
-kafka topic (def: cs)
-vault url
-vault root token
-CS API URL list (random, on failure switch to next)
-CS API key
-CS secret key
-CS retry delay (def: 1000:10000 msec)
-CS retry count (6, -1 means forever)
-vault retry delay (def 1000:10000 msec)
-vault retry count (6, -1 means forever)
-token parameters (all vault care about)
-accounts vault basic path (default: secret/cs/accounts/<uuid>)
-vms vault basic path (default: secret/cs/vms/<uuid>)
+1. kafka servers list
+2. kafka topic (def: cs)
+3. vault url
+4. vault root token
+5. CS API URL list (random, on failure switch to next)
+6. CS API key
+7. CS secret key
+8. CS retry delay (def: 1000:10000 msec)
+9. CS retry count (6, -1 means forever)
+10. vault retry delay (def 1000:10000 msec)
+11. vault retry count (6, -1 means forever)
+12. token parameters (all vault care about)
+13. accounts vault basic path (default: secret/cs/accounts/<uuid>)
+14. vms vault basic path (default: secret/cs/vms/<uuid>)
 
