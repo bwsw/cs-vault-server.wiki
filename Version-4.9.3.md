@@ -1,3 +1,4 @@
+## Application proposal
 **The aim of application** - to provide integration with HashiCorp Vault. Vault can be used for keeping different sensitive data, including configuration settings. Plugin is intended for generating for each View area each CloudStack account two individual tokens (one of them ro, another rw) Vault and for creating related ACL, which set the View area:
 
 |*Scope*|ACL|*Tokens*|*ACS Tokens Placement & name*|*Event*|
