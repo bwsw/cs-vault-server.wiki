@@ -52,9 +52,9 @@ Field ‘entityuuid’ defines user name who is creating within the account. In 
 4. if the list of tokens is empty or does not contain the mandatory vault tokens ('RO' token and 'RW' token):
         try to retrieve account tokens from zookeeper
         if the tokens don't exist:
-        1. the tokens are created in vault
-        2. zookeeper nodes are created for keeping account tokens
-        3. write the vault tokens to zookeeper (in case of an exception, the tokens will be revoked)
+        4.1. the tokens are created in vault
+        4.2. zookeeper nodes are created for keeping account tokens
+        4.3. write the vault tokens to zookeeper (in case of an exception, the tokens will be revoked)
 5. create 'vaultPrefix' and/or 'vaultUrl' tags if they do not exist
 6. write the tags in CloudStack as user tags for all users within the user account if vault tags was empty, or write the tags only into the user tags otherwise 
  
