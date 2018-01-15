@@ -104,3 +104,4 @@ Configuration parameters of application
 13. accounts vault basic path (default: secret/cs/accounts/<uuid>)
 14. vms vault basic path (default: secret/cs/vms/<uuid>)
 
+## Requirements
