@@ -46,8 +46,8 @@ Example of user creating event is listed below:
 ```
 
 Field ‘entityuuid’ defines user name who is creating within the account. In this case, application when reading event from Kafka should do further actions: 
-a) get an user account
-b) get the account users
+a. get an user account
+b. get the account users
 c) get a tag list of each user and select only vault tags
 d) if the list of tokens is empty or does not contain the mandatory vault tokens ('RO' token and 'RW' token):
         try to retrieve account tokens from zookeeper
