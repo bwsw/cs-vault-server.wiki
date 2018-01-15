@@ -22,16 +22,10 @@ Accordingly, different tokens define various VM’s abilities. For example, If  
 
 The system must support tokens’ renewal because all tokens have life time which is set in Vault. Renewal isn't needed if the lifetime is long (for example 5 years). 
 
-Tokens for an account are stored in Apache Cloudstack (ACS) user tags, it is due to ACS doesn’t support tags for an account. Thus, since a lot of users can exist in one account, all of them should have the same tokens. When a new user is created, the application should track that there are existing tags and just to copy them, not to create a new one. 
+Tokens for an account are stored in Apache Cloudstack (ACS) user tags, it is due to ACS doesn’t support tags for an account. Thus, since a lot of users can exist in one account, all of them should have the same tokens. When a new user is created, the application should track that there are existing tags and just to copy them, not to create a new one.
+Also tokens duplicated in ZooKeeper, for the entity deletion handling.
 
 Tokens for VM are stored in VM's tags. They are created when  VM creating event appears.
-
-In case that application during the periodical check, detects account’s user who doesn't have tokens Vault and ACL, the application should create them according to the next rules:
-
-1. If some user has no token(s) but it(they) exist(s) for others users within current account then token(s) is(are) copied from these users.
-2. If no one account has token(s) then it(they) is(are) created for all users within this account (the same couple). 
-3. If VM has no token(s) then it(they) is(are)created and recorded in VM. 
-
 
 *Events generation about the object*
 All events arise in ACS and exported to Apache Kafka in form of JSON.
@@ -52,14 +46,24 @@ Example of user creating event is listed below:
 ```
 
 Field ‘entityuuid’ defines user name who is creating within the account. In this case, application when reading event from Kafka should do further actions: 
-asks all users who are belonged for this account and asks user tags. Then tries to find  "vault_ro" and "vault_rw" tags. If tags were found, they should be recorded to created user (also tags should be recorded to others user for whom these tags don’t exist). If no one account’s user doesn’t have these tags, then token and ACL are created according to the address which is described above in the table. And these tokens are recorded to all user accounts in tags under the vault_ro and vault_rw names.
+a) get an user account
+b) get the account users
+c) get a tag list of each user and select only vault tags
+d) if the list of tokens is empty or does not contain the mandatory vault tokens ('RO' token and 'RW' token):
+        try to retrieve account tokens from zookeeper
+        if the tokens don't exist:
+        a) the tokens are created in vault
+        b) zookeeper nodes are created for keeping account tokens
+        c) write the vault tokens to zookeeper (in case of an exception, the tokens will be revoked)
+e) create 'vaultPrefix' and/or 'vaultUrl' tags if they do not exist
+f) write the tags in CloudStack as user tags for all users within the user account if vault tags was empty, or write the tags only into the user tags otherwise 
  
 
 If reading occurs from Kafka queue and VM creating event is detected then ACL and tokens are created for this VM.
 
 During system configuration, the token time life (in days) and period of renewal are set. 
 
-When the application receives events as deleting of VM, account, and a user then AC, tokens, and data are deleted. 
+When the application receives events as deleting of VM and account then AC, tokens, and data are deleted. 
 
 The application should support Leader-Follower registration using Zookeeper + Curator (Leader Election Latch).
 
@@ -74,7 +78,8 @@ User Tags
 |---------|---------|
 |vault.token.r|read only token for account|
 |vault.token.w|write only token for account|
-|vault.path|path where account data are located|
+|vault.prefix|path where Account data are located|
+|vault.host|endpoint of Vault server|
 
 VM Tags
 
@@ -82,7 +87,8 @@ VM Tags
 |---------|---------|
 |vault.token.r|read only token for account|
 |vault.token.w|write only token for account|
-|vault.path|path where VM data are located|
+|vault.prefix|path where VM data are located|
+|vault.host|endpoint of Vault server|
 
 
 Configuration parameters of application 
