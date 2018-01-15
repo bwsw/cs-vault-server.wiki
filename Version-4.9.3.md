@@ -46,17 +46,17 @@ Example of user creating event is listed below:
 ```
 
 Field ‘entityuuid’ defines user name who is creating within the account. In this case, application when reading event from Kafka should do further actions: 
-a. get an user account
-b. get the account users
-c) get a tag list of each user and select only vault tags
-d) if the list of tokens is empty or does not contain the mandatory vault tokens ('RO' token and 'RW' token):
+1. get an user account
+2. get the account users
+3. get a tag list of each user and select only vault tags
+4. if the list of tokens is empty or does not contain the mandatory vault tokens ('RO' token and 'RW' token):
         try to retrieve account tokens from zookeeper
         if the tokens don't exist:
-        a) the tokens are created in vault
-        b) zookeeper nodes are created for keeping account tokens
-        c) write the vault tokens to zookeeper (in case of an exception, the tokens will be revoked)
-e) create 'vaultPrefix' and/or 'vaultUrl' tags if they do not exist
-f) write the tags in CloudStack as user tags for all users within the user account if vault tags was empty, or write the tags only into the user tags otherwise 
+        1. the tokens are created in vault
+        2. zookeeper nodes are created for keeping account tokens
+        3. write the vault tokens to zookeeper (in case of an exception, the tokens will be revoked)
+5. create 'vaultPrefix' and/or 'vaultUrl' tags if they do not exist
+6. write the tags in CloudStack as user tags for all users within the user account if vault tags was empty, or write the tags only into the user tags otherwise 
  
 
 If reading occurs from Kafka queue and VM creating event is detected then ACL and tokens are created for this VM.
