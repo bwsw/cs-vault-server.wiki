@@ -127,7 +127,22 @@ Configuration parameters of application
 |10|Integration tests|Application should be covered with integration tests using real external components|#|TD|
 |11|Logging|Application should write logs on each action.|#|TD|
 |12|Libraries usage|The list of libraries: br.com.autonomiccs.apache-cloudstack-java-client, com.bettercloud.vault-java-driver, com.typesafe.config, com.typesafe.scala-logging, org.slf4j.slf4j-api, org.apache.kafka.kafka_2.12, com.fasterxml.jackson.core.jackson-databind, com.fasterxml.jackson.module.jackson-module-scala_2.12.|#|TBD|
-|13|Application config|Application config should provide the further settings: kafka servers list, kafka topic (def: cs), vault url, vault root token, CS API URL list (random, on failure switch to next), CS API key, CS secret key, CS retry, delay (def: 1000:10000 msec), CS retry count (6, -1 means forever), vault retry delay (def 1000:10000 msec), vault retry count (6, -1 means forever), token parameters (all vault care about), accounts vault basic path (default: secret/cs/accounts/<uuid>), vms vault basic path (default: secret/cs/vms/<uuid>).|#|TBD|
+|13|Application config|Application config should provide the further settings: 
+    kafka servers list
+    kafka topic (def: cs)
+    vault url
+    vault root token
+    ZooKeeper url
+    ZooKeeper retry delay (def: 1000 msec)
+    CS API URL list (random, on failure switch to next)
+    CS API key
+    CS secret key
+    CS retry delay (def: 1000 msec)
+    vault retry delay (def: 1000 msec)
+    token parameters (all vault care about)
+    accounts vault basic path (default: secret/cs/accounts/)
+    vms vault basic path (default: secret/cs/vms/)
+|#|TBD|
 |14|Creating rules|1. If some user has no token(s) but it(they) exist(s) for others users within current account then token(s) is(are) copied from these users. 2. If no one account has token(s) then it(they) is(are) created for all users within this account (the same couple). 3. If VM has no token(s) then it(they) is(are)created and recorded in VM.|#|TBD|
 |15|Event handling rules|Application should retry to launch task when has problems with event handling, and should retry to launch request to Cloudstack, Vault and Zookeeper if has problems with connection. Log this retry actions.|#|TBD|
 |16|Application build|Application should be built using Docker.|#|TD|
