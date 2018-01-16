@@ -99,13 +99,13 @@ Configuration parameters of application
 2. kafka topic (def: cs)
 3. vault url
 4. vault root token
-5. CS API URL list (random, on failure switch to next)
-6. CS API key
-7. CS secret key
-8. CS retry delay (def: 1000:10000 msec)
-9. CS retry count (6, -1 means forever)
-10. vault retry delay (def 1000:10000 msec)
-11. vault retry count (6, -1 means forever)
+5. ZooKeeper url
+6. ZooKeeper retry delay (def: 1000 msec)
+7. CS API URL list (random, on failure switch to next)
+8. CS API key
+9. CS secret key
+10. CS retry delay (def: 1000 msec)
+11. vault retry delay (def: 1000 msec)
 12. token parameters (all vault care about)
 13. accounts vault basic path (default: secret/cs/accounts/<uuid>)
 14. vms vault basic path (default: secret/cs/vms/<uuid>)
@@ -138,4 +138,4 @@ Configuration parameters of application
 |ID|Title|Description|Ticket|Status|
 |---------|---------|---------|---------|---------|
 |16|Periodical updates check|...|#|TBD|
-|17|Deleting rules|When application receives events as deleting of VM, account and user  then AC, tokens and data are deleted. 1) When user is deleted - delete the same tags for all users? 2) When VM is deleted - delete tags for this VM and for users? 3) When account deleted - for all users and account?|#|TBD|
+|17|Deleting rules|When application receives events as deleting of VM, account  then AC, tokens and data are deleted. 1) When VM or Account is deleted - revoke tokens for this entity from Vault and delete it in ZooKeeper|#|TBD|
