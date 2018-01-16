@@ -138,4 +138,4 @@ Configuration parameters of application
 |ID|Title|Description|Ticket|Status|
 |---------|---------|---------|---------|---------|
 |16|Periodical updates check|...|#|TBD|
-|17|Deleting rules|When application receives events as deleting of VM, account  then AC, tokens and data are deleted. 1) When VM or Account is deleted - revoke tokens for this entity from Vault and delete it in ZooKeeper|#|TBD|
+|17|Deleting rules|When application receives events as deleting of VM, account  then AC, tokens and data are deleted. 1) When VM or Account is deleted - revoke tokens for this entity from Vault and delete them from ZooKeeper|#|TBD|
