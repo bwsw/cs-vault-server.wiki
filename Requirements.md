@@ -26,4 +26,4 @@
 |---------|---------|---------|---------|---------|
 |17|Periodical updates check|...|#|TBD|
 |18|Deleting rules|When application receives events as deleting of VM and account then AC, tokens and data are deleted. |#|TBD|
-|19|Creating rules changing|Account tags is being used for account token keeping, user events is not handled. When account was created then tokens are created in Vault, and recorded in ZooKeeper and account Tags. |#|TBD|
+|19|Creating rules changing|Account tags is being used for account token keeping, user events is not handled. When account was created then tokens are created in Vault and recorded in ZooKeeper node and in account tags. |#|TBD|
