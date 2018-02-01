@@ -25,4 +25,4 @@
 |ID|Title|Description|Ticket|Status|
 |---------|---------|---------|---------|---------|
 |16|Periodical updates check|...|#|TBD|
-|17|Deleting rules|When application receives events as deleting of VM, account and user  then AC, tokens and data are deleted. 1) When user is deleted - delete the same tags for all users? 2) When VM is deleted - delete tags for this VM and for users? 3) When account deleted - for all users and account?|#|TBD|
+|17|Deleting rules|When application receives events as deleting of VM and account then AC, tokens and data are deleted. |#|TBD|
